@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../images/favicon.svg">
+    <title>403 | 访问受限</title>
+    <style>
+        :root {
+            --sky-blue: #6C8EF0;
+            --mint-green: #7DD3C8;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --text-dark: #2D3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F0F4FF, #F8F9FF);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 主容器 */
+        .access-card {
+            width: 90%;
+            max-width: 600px;
+            padding: 3rem;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(108, 142, 240, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        /* 动态图标 */
+        .shield-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(45deg, var(--sky-blue), var(--mint-green));
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>');
+            mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>');
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* 标题样式 */
+        h1 {
+            color: var(--sky-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* 状态信息 */
+        .status-info {
+            padding: 1.5rem;
+            margin: 2rem 0;
+            background: rgba(125, 211, 200, 0.1);
+            border-radius: 12px;
+            border: 1px dashed rgba(108, 142, 240, 0.3);
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 4px;
+            background: rgba(108, 142, 240, 0.2);
+            border-radius: 2px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--sky-blue), var(--mint-green));
+            animation: progress 10s linear forwards;
+        }
+
+        /* 按钮样式 */
+        .return-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--sky-blue);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .return-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 142, 240, 0.3);
+        }
+
+        /* 动画效果 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes progress {
+            from { width: 100%; }
+            to { width: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .access-card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="access-card">
+        <div class="shield-icon"></div>
+
+        <h1>访问权限受限</h1>
+
+        <div class="status-info">
+            <p>当前操作需要更高级别的访问权限</p>
+            <p>错误代码：403-0x7B</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <p style="margin: 1rem 0; color: #718096;">
+            将在 <span id="count">5</span> 秒后自动返回首页
+        </p>
+
+        <a href="../" class="return-btn">
+            <svg style="width:20px;margin-right:8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 15l-3-3m0 0l3-3m-3 3h8M3 12a9 9 0 1118 0 9 9 0 01-18 0z"/>
+            </svg>
+            返回首页
+        </a>
+
+        <div style="margin-top: 2rem; font-size: 0.9em; color: #A0AEC0;">
+            Web 课程展示
+        </div>
+    </div>
+
+    <script>
+        // 自动返回倒计时
+        let seconds = 5;
+        const countElement = document.getElementById('count');
+
+        const timer = setInterval(() => {
+            seconds--;
+            countElement.textContent = seconds;
+
+            if(seconds <= 0) {
+                clearInterval(timer);
+                window.location.assign("../");
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
