@@ -1,0 +1,12 @@
+{
+  "online": true,
+  "playing": false,
+  "song": "示例曲目",
+  "title": "示例曲目",
+  "artist": "示例歌手",
+  "album": "示例专辑",
+  "position": 42.5,
+  "duration": 215,
+  "position_updated": 0,
+  "status": "paused"
+}

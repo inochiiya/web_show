@@ -1,0 +1,70 @@
+/**
+ * components.css - 动态交互组件样式表
+ * -------------------------------------------------------------------
+ * 【功能说明】
+ * 本文件专门负责 common.js 中自动生成的 UI 元素的视觉表现。
+ * 包含：
+ * 1. #global-theme-toggle: 右上角固定定位的主题切换按钮。
+ * 2. #back-to-top: 右下角固定定位的平滑回到顶部按钮。
+ * -------------------------------------------------------------------
+ */
+
+/* --- 1. 固定位置的主题切换按钮 (右上角) --- */
+#global-theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000; /* 确保在最顶层 */
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, background-color var(--transition-speed);
+}
+
+#global-theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* --- 2. 回到顶部按钮 (右下角) --- */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none; /* 隐藏时不可点击 */
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 当 common.js 为其添加 .show 类时显示 */
+#back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
